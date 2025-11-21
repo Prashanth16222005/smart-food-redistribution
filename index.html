@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Food Redistribution Network (SFRN) - Ballari</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="language-selector">
+            <label for="language-select">Language:</label>
+            <select id="language-select">
+                <option value="en">English</option>
+                <option value="hi">हिंदी (Hindi)</option>
+                <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                <option value="te">తెలుగు (Telugu)</option>
+            </select>
+        </div>
+        <h1 data-i18n="title">🎯 Smart Food Redistribution Network (SFRN)</h1>
+        <p data-i18n="description">Complete description of the Smart Food Redistribution Network<br>Advanced digital platform bridging food surplus and food insecurity<br>Real-time geo-tracking with intelligent matching algorithms</p>
+    <main>
+        <section id="stakeholders">
+            <h2 data-i18n="register-stakeholder">Register as a Stakeholder</h2>
+            <p data-i18n="try-cards">Try clicking on the different registration cards to see how the platform works!</p>
+            <div id="cards">
+                <div class="card donor-card" data-type="donor">
+                    <h3 data-i18n="food-donor">🍽 Food Donor</h3>
+                    <p data-i18n="donor-desc">Restaurants, hotels, event organizers</p>
+                </div>
+                <div class="card ngo-card" data-type="ngo">
+                    <h3 data-i18n="ngo-partner">🏢 NGO Partner</h3>
+                    <p data-i18n="ngo-desc">Non-profits with capacity management</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="map-section">
+            <h2 data-i18n="live-map">Live Map Visualization</h2>
+            <div id="map"></div>
+        </section>
+
+        <section id="dashboard">
+            <h2 data-i18n="dashboard">Multi-Stakeholder Dashboard</h2>
+            <div id="analytics">
+                <div class="stat">
+                    <h3 data-i18n="meals-saved">Meals Saved</h3>
+                    <p id="meals-saved">0</p>
+                </div>
+
+                <div class="stat">
+                    <h3 data-i18n="matches-made">Matches Made</h3>
+                    <p id="matches-made">0</p>
+                </div>
+                <div class="stat">
+                    <h3 data-i18n="total-food">Total Food Available</h3>
+                    <p id="total-food-available">0</p>
+                </div>
+            </div>
+            <button id="emergency-btn" data-i18n="emergency-btn">🚨 Emergency Response</button>
+        </section>
+
+        <section id="members-list">
+            <h2 data-i18n="registered-members">Registered Members</h2>
+            <div id="members-table"></div>
+        </section>
+    </main>
+    <footer>
+        <p data-i18n="footer">Supporting UN SDG 2: Zero Hunger</p>
+    </footer>
+
+    <!-- Registration Modal -->
+    <div id="registration-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title" data-i18n="register">Register</h2>
+            <form id="registration-form">
+                <input type="text" id="name-input" data-i18n-placeholder="name-placeholder" placeholder="Your Name/Organization" required>
+                <input type="tel" id="phone-input" data-i18n-placeholder="phone-placeholder" placeholder="Phone Number (e.g., +91-XXXX)" required>
+                <input type="text" id="address-input" data-i18n-placeholder="address-placeholder" placeholder="Address in Ballari (e.g., Gandhinagar)" required>
+                <input type="number" id="quantity-input" data-i18n-placeholder="quantity-placeholder" placeholder="Number of Servings Available" min="1" style="display: none;">
+                <input type="datetime-local" id="time-input" data-i18n-placeholder="time-placeholder" placeholder="Preparation Time" style="display: none;">
+                <select id="veg-nonveg-select" style="display: none;">
+                    <option value="" data-i18n="select-veg-nonveg">Select Veg/Non-Veg</option>
+                    <option value="veg" data-i18n="veg">Veg</option>
+                    <option value="non-veg" data-i18n="non-veg">Non-Veg</option>
+                </select>
+                <button type="button" id="capture-image-btn" style="display: none;">Capture Image</button>
+                <video id="camera-video" style="display: none; width: 100%; max-width: 300px;"></video>
+                <button type="button" id="capture-photo-btn" style="display: none;">Capture Photo</button>
+                <canvas id="camera-canvas" style="display: none;"></canvas>
+                <input type="number" id="distance-input" data-i18n-placeholder="distance-placeholder" placeholder="Maximum Distance (km)" min="1" style="display: none;">
+                <input type="hidden" id="type-input">
+                <button type="submit" data-i18n="register-submit">Register & Add to Map</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
